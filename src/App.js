@@ -1,23 +1,35 @@
-import logo from './logo.svg';
+import React, { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import './App.css';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import About from './pages/About';
+import Menu from './pages/Menu';
+import Story from './pages/Story';
+import Contact from './pages/Contact';
+import Bodrin from './pages/Bodrin';
+import { AnimatePresence } from 'framer-motion';
 
 function App() {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="App min-h-screen bg-coffee-900">
+      <Navbar />
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route path="/story" element={<Story />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/bodrin" element={<Bodrin />} />
+        </Routes>
+      </AnimatePresence>
     </div>
   );
 }
